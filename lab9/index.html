@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторна робота №9: змінні, область видимості та типи даних JavaScript.">
+  <title>Лабораторна №9 — JavaScript у консолі</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Портфоліо лабораторних робіт">
+      <span class="brand-mark" aria-hidden="true">JS</span>
+      <span><strong>Програмування в Internet</strong><small>Навчальне портфоліо · ІП-41</small></span>
+    </a>
+    <span class="student">Чонка Максим Андрійович · ІП-41</span>
+  </header>
+  <nav class="course-nav" aria-label="Навігація сайтом">
+    <a href="../">Головна</a>
+    <a href="../#labs">Лабораторні роботи</a>
+    <a class="current" href="./" aria-current="page">Лабораторна №9</a>
+  </nav>
+  <main id="main" class="layout">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Лабораторна робота №9 · 2026</p>
+        <h1 id="page-title">Змінні та JavaScript у консолі</h1>
+        <p class="intro">Перевір оголошення змінних, hoisting, scope, типи й приведення значень. Кожна кнопка запускає приклад і виводить результат на сторінку та в консоль браузера.</p>
+        <div class="hero-meta"><span>Чонка Максим Андрійович</span><span>Група ІП-41</span><span>Ігор Тупичак</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="code-tag">const</span><span class="code-brace">{ }</span><span class="code-label">JavaScript</span><span class="code-dot"></span></div>
+    </section>
+    <section class="instructions" aria-labelledby="how-title">
+      <div><span class="step">01</span><h2 id="how-title">Як перевірити в консолі</h2></div>
+      <ol><li>Натисни кнопку потрібного завдання — приклад запуститься.</li><li>На комп’ютері відкрий DevTools клавішою <kbd>F12</kbd> і вибери вкладку Console.</li><li>У консолі побачиш ті самі груповані результати, що й у блоці нижче.</li></ol>
+    </section>
+    <section class="exercise-grid" aria-label="Практичні завдання">
+      <article class="exercise" id="task-1">
+        <div class="exercise-head"><span>ЗАВДАННЯ 01</span><span class="tag">var · let · const</span></div>
+        <h2>Ініціалізація та hoisting</h2>
+        <p>Порівнюємо доступність змінних до їх ініціалізації. Помилки для <code>let</code> і <code>const</code> перехоплюються, щоб виконання продовжилося.</p>
+        <pre><code>console.log(a); // undefined
+var a = 10;
+
+// let/const до ініціалізації: ReferenceError
+// після оголошення доступні</code></pre>
+        <button type="button" data-run="hoisting">Запустити приклад</button>
+      </article>
+      <article class="exercise" id="task-2">
+        <div class="exercise-head"><span>ЗАВДАННЯ 02</span><span class="tag">область видимості</span></div>
+        <h2>Змінні всередині блоку</h2>
+        <p><code>var</code> має функціональну область видимості, а <code>let</code> і <code>const</code> — блокову.</p>
+        <pre><code>if (true) {
+  var x = 5;
+  let y = 10;
+  const z = 15;
+}
+// x доступна; y і z — ні</code></pre>
+        <button type="button" data-run="scope">Запустити приклад</button>
+      </article>
+      <article class="exercise" id="task-3">
+        <div class="exercise-head"><span>ЗАВДАННЯ 03</span><span class="tag">приведення типів</span></div>
+        <h2>Результати виразів</h2>
+        <p>Перевіряємо арифметику з різними типами та різницю між нестрогим і строгим порівнянням.</p>
+        <pre><code>5 + "5"
+"5" - 2
+true + false
+null + 1
+undefined + 1
+0 == false
+0 === false</code></pre>
+        <button type="button" data-run="coercion">Запустити приклад</button>
+      </article>
+      <article class="exercise" id="task-4">
+        <div class="exercise-head"><span>ЗАВДАННЯ 04</span><span class="tag">const · Object.freeze</span></div>
+        <h2>Константа й об’єкт</h2>
+        <p>Властивості об’єкта, оголошеного через <code>const</code>, можна змінювати. Саме посилання не можна переназначити. <code>Object.freeze()</code> блокує зміни верхнього рівня.</p>
+        <pre><code>const person = { name: "John", age: 30 };
+person.age = 31; // можна
+person = {};      // TypeError
+Object.freeze(person);</code></pre>
+        <button type="button" data-run="object">Запустити приклад</button>
+      </article>
+      <article class="exercise wide" id="task-5">
+        <div class="exercise-head"><span>ЗАВДАННЯ 05</span><span class="tag">функція checkType</span></div>
+        <h2>Визначення типу значення</h2>
+        <p>Функція повертає тип за допомогою <code>typeof</code>. Для <code>null</code> результат <code>object</code> — історична особливість JavaScript, зазначена в методичці.</p>
+        <pre><code>checkType(10);      // "number"
+checkType("Hello"); // "string"
+checkType(null);    // "object"</code></pre>
+        <button type="button" data-run="types">Запустити приклад</button>
+      </article>
+    </section>
+    <section class="console-panel" aria-labelledby="console-title">
+      <div class="console-heading"><div><p class="eyebrow">Журнал запуску</p><h2 id="console-title">Результати виконання</h2></div><button type="button" class="clear-button" id="clear-output">Очистити</button></div>
+      <p id="console-hint" class="console-hint">Натисни кнопку в одному із завдань. Детальний вивід з’явиться тут і в консолі DevTools.</p>
+      <div id="console-output" class="console-output" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    </section>
+    <section class="answers" aria-labelledby="answers-title">
+      <p class="eyebrow">Вихідний контроль</p><h2 id="answers-title">Коротко про головне</h2>
+      <dl>
+        <div><dt>Які бувають коментарі?</dt><dd>Однорядкові <code>//</code> та багаторядкові <code>/* … */</code>.</dd></div>
+        <div><dt>Чим різняться var, let і const?</dt><dd><code>var</code> має функціональну область; <code>let</code> і <code>const</code> — блокову. <code>let</code> можна переназначити, <code>const</code> — ні.</dd></div>
+        <div><dt>Як працює hoisting?</dt><dd>Оголошення обробляються до виконання коду: <code>var</code> доступна зі значенням <code>undefined</code>; <code>let</code>/<code>const</code> перебувають у TDZ до ініціалізації.</dd></div>
+        <div><dt>Чому 0 == false, а 0 === false — ні?</dt><dd><code>==</code> приводить типи, тому порівнює 0 і 0. <code>===</code> не приводить типи й бачить number та boolean.</dd></div>
+        <div><dt>Як зробити об’єкт незмінним у const?</dt><dd><code>const</code> фіксує посилання; для заборони змін властивостей застосовують <code>Object.freeze(object)</code>.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer><span>Навчальна робота · Чонка Максим Андрійович · ІП-41</span><span>Лабораторна робота №9 · JavaScript · 2026</span></footer>
+</body>
+</html>

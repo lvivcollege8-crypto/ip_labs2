@@ -23,3 +23,9 @@
 ## Локальний запуск
 
 У корені проєкту виконайте `python3 -m http.server 8000` і відкрийте `http://localhost:8000/`. Для зовнішніх відео, карти й новинних посилань потрібен Інтернет.
+
+## Лабораторні роботи №8–9
+
+- `lab8/` — адаптивна сторінка з вихідним SCSS, скомпільованим CSS і source map.
+- `lab9/` — приклади JavaScript для `var`, `let`, `const`, hoisting, scope, приведення типів, `Object.freeze()` та `checkType()`.
+- Лабораторна №9: https://bespoke-dango-45b158.netlify.app/lab9/
